@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gustavo Morales Anaya | Currículum y Bitácora</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #0f172a;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .contenedor {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    /* Encabezado / Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 34px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #dbeafe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    header p {
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      max-width: 68ch;
+    }
+
+    nav {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Tarjetas de sección */
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    /* Metas en dos columnas */
+    .metas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .meta-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .meta-etiqueta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .meta-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Formación académica */
+    .edu-lista {
+      display: grid;
+      gap: 14px;
+    }
+
+    .edu-item {
+      border-left: 3px solid var(--primary);
+      padding: 4px 0 4px 16px;
+    }
+
+    .edu-estado {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .edu-item h3 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin: 2px 0;
+    }
+
+    .edu-item p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .skill-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Bitácora / Prototipos */
+    .bitacora-nota {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.86rem;
+      color: #64748b;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      header, section {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <span class="badge">18 años · Ingeniería Mecatrónica · UPT</span>
+      <h1>Gustavo Morales Anaya</h1>
+      <p>
+        Hola, me llamo Gustavo Morales Anaya, tengo 18 años y actualmente estudio en la Universidad Politécnica de Tulancingo (UPT). Me gusta aprender varias cosas en poco tiempo y pienso que mi carrera de mecatrónica me ayuda bastante a llevar la teoría a la práctica mediante proyectos funcionales.
+      </p>
+      <p>
+        Creé este blog como mi currículum digital y bitácora personal. Aquí comparto mi formación, los prototipos en los que he participado, mis metas profesionales y los temas que más me inspiran. ¡Bienvenido!
+      </p>
+      <nav>
+        <a href="#metas">Metas</a>
+        <a href="#formacion">Formación académica</a>
+        <a href="#habilidades">Habilidades técnicas</a>
+        <a href="#bitacora">Bitácora de prototipos</a>
+      </nav>
+    </header>
+
+    <section id="metas">
+      <h2>Metas Profesionales</h2>
+      <div class="metas-grid">
+        <article class="meta-card">
+          <span class="meta-etiqueta">Corto plazo</span>
+          <p>
+            Terminar con éxito y con una buena calificación mis cuatrimestres para posteriormente acabar la universidad y obtener mi título de ingeniero en mecatrónica.
+          </p>
+        </article>
+
+        <article class="meta-card">
+          <span class="meta-etiqueta">Largo plazo</span>
+          <p>
+            Terminar mi carrera y trabajar en una planta ensambladora de vehículos pick-up, ya que me gustan mucho. Con el tiempo y mayor experiencia laboral, automatizar una pequeña planta de producción de alimentos para animales con la que cuenta mi familia.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <h2>Formación Académica</h2>
+      <div class="edu-lista">
+        <article class="edu-item">
+          <span class="edu-estado">En curso</span>
+          <h3>Ingeniería Mecatrónica</h3>
+          <p>Universidad Politécnica de Tulancingo (UPT)</p>
+        </article>
+
+        <article class="edu-item">
+          <span class="edu-estado">Egresado</span>
+          <h3>Carrera Técnica en Mecatrónica</h3>
+          <p>CBTis No. 179</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades Técnicas</h2>
+      <div class="skills-grid">
+        <article class="skill-box">
+          <h3>Diseño CAD y Modelado 3D</h3>
+          <p>Diseño asistido por computadora y creación de piezas o ensambles mecánicos.</p>
+          <div class="tags">
+            <span class="tag">CAD</span>
+            <span class="tag">Modelado 3D</span>
+            <span class="tag">SolidWorks</span>
+          </div>
+        </article>
+
+        <article class="skill-box">
+          <h3>Electrónica y Microcontroladores</h3>
+          <p>Electrónica básica, armado de circuitos y programación de sistemas embebidos.</p>
+          <div class="tags">
+            <span class="tag">Electrónica básica</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">ESP32</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="bitacora">
+      <h2>Bitácora de Prototipos</h2>
+      <div class="bitacora-nota">
+        <strong>Próximas publicaciones:</strong> En esta sección iré documentando los prototipos, prácticas de laboratorio y proyectos funcionales desarrollados durante mi formación en Ingeniería Mecatrónica.
+      </div>
+    </section>
+
+    <footer>
+      <p>Gustavo Morales Anaya · Currículum Digital y Bitácora Personal</p>
+    </footer>
+  </div>
+</body>
+</html>
